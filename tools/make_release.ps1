@@ -94,11 +94,12 @@ CHDK 简体中文汉化 · Canon PowerShot SX220 HS / 固件 101b
    —— 不用选文件，相机自动读卡根目录的 PS.FI2；
    屏幕显示 "Update firmware version? 1.0.1.0 → 1.1.0.0"（右侧是包内标识，不是相机版本）
    按「确定」，等相机重启进入 CHDK
-3. 进 CHDK 后 **先选字体**：CHDK设置 → 菜单设置 → 语言与字体 → 菜单RBF字体...
-   → Menu-ZHFull
-4. **再选语言**：CHDK设置 → 菜单设置 → 语言与字体 → 语言... → chinese-full
-   （顺序不能反，否则会看到乱码方块）
-5. 退出 <ALT> 模式时配置自动写入 CHDK.CFG（没有单独的"保存设置"菜单项）
+3. 进 CHDK 后**界面还是英文**，按英文菜单找：CHDK Settings → Menu Settings → Language & Fonts
+   3a. 先选字体：Menu RBF Font... → Menu-ZHFull
+   3b. 再选语言：Language...      → chinese-full
+   （顺序不能反，否则会看到乱码方块；选完立刻变中文，路径显示为
+     CHDK设置 → 菜单设置 → 语言与字体）
+4. 退出 <ALT> 模式时配置自动写入 CHDK.CFG（没有单独的"保存设置"菜单项）
 
 相对原版包，改了这些
 --------------------

@@ -103,9 +103,12 @@ PS.FI2          固件更新包（进 CHDK 靠它）
 1. 相机 **Menu** → 「设置/工具」页 → **Firm Upd**（固件更新）
    —— 不用选文件，相机自动读卡根目录的 `PS.FI2`；
    屏幕显示 `Update firmware version? 1.0.1.0 → 1.1.0.0`，按 **确定**，等重启进入 CHDK
-2. `CHDK设置 → 菜单设置 → 语言与字体 → 菜单RBF字体...` → 选 **`Menu-ZHFull`** ← **先选字体**
-3. `CHDK设置 → 菜单设置 → 语言与字体 → 语言...` → 选 **`chinese-full`** ← **再选语言**
-4. 退出 ALT 模式时自动写进 `CHDK.CFG`（**没有单独的「保存设置」菜单项**，不用找）
+2. 在相机里进入 **`CHDK Settings → Menu Settings → Language & Fonts`**
+   （此时界面还是英文，所以按英文找）
+   - **先** `Menu RBF Font...` → 选 **`Menu-ZHFull`**
+   - **再** `Language...` → 选 **`chinese-full`**
+3. 选完这两个，界面立刻变中文；退出 ALT 模式时自动写进 `CHDK.CFG`
+   （**没有单独的「保存设置」菜单项**，不用找）
 
 > 先切语言会看到一排乱码方块，因为此时渲染的还是旧字体。
 

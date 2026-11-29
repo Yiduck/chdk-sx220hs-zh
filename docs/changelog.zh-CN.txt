@@ -1,0 +1,188 @@
+详细的变更历史可在subversion上查看：https://www.assembla.com/code/chdk/subversion/commits
+
+=1.6=
+当前稳定版，发布于Oct 12, 2020，版本号为1.6.1
+
+开发计划讨论帖 https://chdk.setepontos.com/index.php?topic=14150.0
+
+与1.5的兼容性：
+* CHDK 1.5脚本应当兼容。
+  CHDK 1.6增加了额外函数，但没有显著改变现有函数的行为。如果脚本头部未指定@chdk_version，会显示一条警告，并使用CHDK 1.3兼容行为。
+* CFG文件：CHDK 1.6使用与1.5相同的CFG文件。
+  它通常应当兼容并保留你的设置，但如果你不想冒重做CFG的风险，建议在更新前备份CHDK/*.CFG文件。追溯到1.2的早期版本的CFG大概也能用。
+* 模块、语言文件和Lua库不兼容。
+  更新构建时必须一并更新这些文件，也就是要使用“full”完整下载包。
+
+发布后的重要缺陷修复：
+* Aug 27, 2023（build 6256）：修复lua“restore”在几条语句后静默退出的问题；如果运行超过1秒则终止。([https://chdk.setepontos.com/index.php?topic=14793.0 详情])
+* Sep 23, 2024（build 6286）：修复显示网格时出现的不可预测崩溃。([https://chdk.setepontos.com/index.php?topic=14634.msg150360#msg150360 缺陷报告])
+
+
+1.6中的重要变更：
+* 在Lua中通过fmath库支持浮点数学运算
+https://chdk.fandom.com/wiki/Lua/Lua_Reference#Floating_point_mathematical_functions_(fmath_library)
+([https://chdk.setepontos.com/index.php?topic=14305.msg145763#msg145763 开发讨论帖])
+* 可选择在半按快门之外显示斑马线
+* 屏幕录制模块
+([https://chdk.setepontos.com/index.php?topic=14347.0 开发讨论帖])
+
+1.6中新增的脚本函数：
+
+ get_current_delta_sv96
+ get_current_base_sv96
+ fmath.* 函数
+
+=1.5=
+已过时，发布于Nov 15, 2020，版本号为1.5.1
+开发计划讨论帖 http://chdk.setepontos.com/index.php?topic=12684.0
+
+与1.4的兼容性：
+* CHDK 1.4脚本应当兼容。
+  CHDK 1.5增加了额外函数，但没有显著改变现有函数的行为。如果脚本头部未指定@chdk_version，会显示一条警告，并使用CHDK 1.3兼容行为。
+* CFG文件：CHDK 1.5使用与1.4相同的CFG文件。
+  它通常应当兼容并保留你的设置，但如果你不想冒重做CFG的风险，建议在更新前备份CHDK/*.CFG文件。1.3或1.2的CFG大概也能用。
+* 模块、语言文件和Lua库不兼容。
+  更新构建时必须一并更新这些文件，也就是要使用“full”完整下载包。
+
+1.5中的重要变更：
+* 支持许多Digic 6机型，并初步支持Digic 7。
+* 支持将模拟视频检测、HDMI热插拔和电池温度ADC作为USB遥控的替代触发方式(https://chdk.fandom.com/wiki/USB_Remote).  ([https://chdk.setepontos.com/index.php?topic=13451.0 开发讨论帖])
+* 在佳能固件不支持的机型上，于记录模式启用模拟视频输出*。([https://chdk.setepontos.com/index.php?topic=13451.msg142512#msg142512 开发讨论帖])
+* 修复了部分机型在特定传输大小下的PTP失败，以及VxWorks上的随机崩溃([https://chdk.setepontos.com/index.php?topic=4338.msg139820#msg139820 讨论])
+* 在许多Digic 4及之后机型上改进了脚本set_zoom的行为：避免崩溃，支持脚本set_zoom_speed，像手动变焦那样应用佳能JPEG畸变校正，更可靠地保留对焦距离([https://chdk.setepontos.com/index.php?topic=7071.msg141638#msg141638 开发讨论帖 1] [https://chdk.setepontos.com/index.php?topic=13875.80 开发讨论帖 2])
+* 改进减光镜支持：脚本可获取ND状态和曝光值；在仅支持ND的机型上，ND强制会像佳能固件那样更新Av的propcase值；ND强制在更多情况下可用。([https://chdk.setepontos.com/index.php?topic=13228.0 开发讨论帖])
+* 在原生支持RAW的机型上，支持通过PTP遥控拍摄并使用佳能原生CR2 RAW ([https://chdk.setepontos.com/index.php?topic=13725.0 开发讨论帖])
+* 在原生支持RAW的机型上，脚本可访问RAW/JPEG设置([https://chdk.setepontos.com/index.php?topic=13725.0 开发讨论帖])
+* 支持在格式化存储卡时保留CHDK安装。([https://chdk.setepontos.com/index.php?topic=13784.10 开发讨论帖])
+* 在首次启动CHDK时尝试校验出厂固件的完整性。([https://chdk.setepontos.com/index.php?topic=14052.0 开发讨论帖])
+* 记录模式下的干净HDMI输出（仅在原生支持记录模式HDMI输出的EOS M和G*X机型上）([https://chdk.setepontos.com/index.php?topic=13489.0 开发讨论帖])
+* 在启动时尝试检查构建兼容性。在可行的情况下，启动不兼容的构建时LED会闪烁。([http://chdk.setepontos.com/index.php?topic=10561.0 开发讨论帖])
+* 用户可配置选项，用于启用/禁用RAW切换快捷键——并带有在启用RAW时切换屏显(OSD) RAW状态指示的选项
+
+注意：
+* 替代遥控输入和模拟AV解锁仅在少数机型上受支持，但添加支持可能很容易，因此如果你需要这些功能，请在论坛上提出请求。
+
+1.5中新增的脚本函数：
+
+ get_min_av96
+ get_max_av96
+ get_nd_value_ev96
+ get_nd_current_ev96
+ get_current_av96
+ get_current_tv96
+ get_imager_active
+ get_canon_image_format
+ get_canon_raw_support
+ set_canon_image_format
+ set_clock
+ force_analog_av
+ get_digic
+
+各函数的说明见 https://chdk.fandom.com/wiki/CHDK_Scripting_Cross_Reference_Page
+
+
+
+=1.4=
+已过时，发布于Nov 29 2015，版本号为1.4.1。
+
+与1.3的兼容性：
+* 脚本通常兼容。
+  如果脚本头部未指定@chdk_version，你会看到一条警告，但将使用1.3兼容行为。如果你使用@chdk_version 1.4，某些函数的返回值会发生变化。
+  返回值发生变化的函数列表见 https://subversion.assembla.com/svn/chdk/trunk/CHDK/LUALIB/wrap13.lua
+* 一些CHDK脚本模式编号已改变，一些名称已被移除。这不会影响M、P和Auto等常见模式，但可能影响使用较冷门模式的脚本，尤其是当这些模式以编号而非capmode.lua名称引用时
+* CFG文件：CHDK 1.4使用与1.3相同的CFG文件。
+  它通常应当兼容并保留你的设置，但如果你不想冒重做CFG的风险，建议在更新前备份CHDK/*.CFG文件。  自定义颜色会被重置，并且如果你切回1.3，颜色可能不正确。CHDK 1.2的CFG应当像1.3时那样进行迁移。
+* 模块和语言文件不兼容。更新构建时必须一并更新这些文件。
+
+重要变更：
+* 脚本、文件浏览器/选择器支持长文件名。
+  讨论 http://chdk.setepontos.com/index.php?topic=10833.0
+* 增强的脚本@parameter头部，包括紧凑格式、布尔值、表(table)支持，以及在Lua中的完整变量名。
+  文档：http://chdk.fandom.com/wiki/CHDK_Script_Header#Lua_Shorthand_Parameter_Syntax
+  讨论：http://chdk.setepontos.com/index.php?topic=12121.0
+* 在uBASIC中，现在可以使用大写和小写单字符作为@param变量
+* 脚本头部现在支持@subtitle，以便在使用大量参数的脚本中更好地组织
+* Lua脚本现在在加载时“编译”以减少所需内存（原始脚本文本不再存储在内存中）
+  讨论：http://chdk.setepontos.com/index.php?topic=12117.msg118923#msg118923
+* 新增@chdk_version参数，用于指明脚本是为哪个CHDK版本编写的；未提供时按1.3处理。
+  讨论：http://chdk.setepontos.com/index.php?topic=12138.0
+* 使Lua脚本API对布尔值的使用更加一致（@chdk_version 1.3提供向后兼容行为）
+  开发讨论帖 http://chdk.setepontos.com/index.php?topic=12138.0
+* 为配备触摸屏的机型增强了UI函数——现在可以直接触摸菜单区域和窗口按钮
+  讨论：http://chdk.setepontos.com/index.php?topic=12090.msg118468#msg118468
+* 重构CHDK调色板处理，允许为每个相机型号单独定义调色板——为屏显(OSD)背景定义了透明灰色
+  讨论 http://chdk.setepontos.com/index.php?topic=12046.msg118169#msg118169
+* 为内置GPS的机型更新了GPS功能
+* 改进脚本运行时的控制台处理，包括控制台不会超时，以及在遇到脚本错误时将控制台重置为“开”状态。
+* 升级Lua RAW拍摄钩子，允许在拍摄过程中分析和修改RAW缓冲区
+  文档：http://chdk.fandom.com/wiki/Lua/Raw_Hook_Operations
+  讨论：http://chdk.setepontos.com/index.php?topic=11081.10
+* 添加到用户菜单的脚本现在可以通过完全按下快门按钮直接从用户菜单启动。  使用Func/Set现在会弹出确认/取消对话框。  选择确认会使该脚本成为当前脚本，并退回到脚本菜单。
+* usb_force_active现在在几乎所有机型上可用
+* 为更多机型提供filewrite / 遥控拍摄支持
+* 为digic 6 / thumb2机型提供开发支持
+* 改进对焦强制
+  讨论 http://chdk.setepontos.com/index.php?topic=12103.10
+* 将拍摄直方图代码改为模块。
+
+=1.3=
+已过时，发布于Dec 18 2014。已实现的新功能列于下方：
+* 处理了一些长期存在的对焦强制问题——尤其是在脚本中。讨论：http://chdk.setepontos.com/index.php?topic=11078.0
+* 提供钩子，让Lua可以在拍摄过程的特定时点运行。讨论：http://chdk.setepontos.com/index.php?topic=11081.0
+* 增加可用内存，允许CHDK从多个内存池分配。讨论：http://chdk.setepontos.com/index.php?topic=10886.0
+* Eye-fi支持
+* 将CHDK配置文件拆分为4个部分以便更好地管理
+* 改进从Lua访问CFG的能力
+* 允许脚本配置脚本中断键
+* 改进脚本通过set_draw_title_line()对屏显(OSD)的控制
+* 对哪些屏显(OSD)图标在何时显示做了各种清理
+* 改进了处理APEX96曝光值的脚本函数
+* 允许脚本在半按拍摄状态下设置拍摄曝光参数
+* 为Lua的draw_string()函数添加字体缩放
+* 新增屏显(OSD)字体缩放，并升级屏显(OSD)编辑器以支持它
+* 新增选项：进入<ALT>模式时启动当前脚本
+* 新增脚本函数，可锁定佳能的自动曝光调整
+* 为所有机型新增支持超过64秒的曝光（感谢koshy和nafraf）
+* 为更多机型新增USB遥控拍摄支持（感谢koshy和nafraf）
+* 新增os.idir，可遍历目录列表而无需将整个列表载入内存。
+* 修复长期存在的FsIoNotify崩溃问题 http://chdk.setepontos.com/index.php?topic=6179.msg111410#msg111410
+* 新增用户选项，可选择RAW/DNG文件的保存位置（与JPG同放、单独的DCIM文件夹、单独的RAW目录树），并修复了单独DCIM文件夹的命名
+* 新增DNG裁剪选择（full、active、JPG）
+* 新增启用高速定时器的能力，以改善USB遥控的时序精度和准确度
+* 新增电池第三端子遥控触发能力（仅为选定的机型启用）
+* 新增热靴控制能力（当然是针对带热靴的机型）
+
+=1.2=
+已过时，发布于July 30 2013。1.2实现了以下主要功能。
+* 修复了Lua间歇性崩溃缺陷（终于修好了。也已回移到1.1）
+* 改进UI——讨论帖 http://chdk.setepontos.com/index.php?topic=8151.0
+** 为清晰起见，菜单项已重命名，有时也调整了位置
+** 简化了数值输入
+** “禁用强制”菜单项现在能看懂了
+** Tv强制输入值可以用EV步长、秒或HHMMSS格式
+* 通过USB遥控拍摄
+* 改进DNG性能，现在非常接近framebuffer RAW
+* 支持对DNG进行RAW操作
+* 通过将更多代码移到模块来改善内存占用
+* 为Lua提供基于整数的快速三角函数
+* 新的用户菜单编辑器
+* 脚本可以添加到用户菜单
+* 启用Lua原生调用的菜单选项
+* 禁用键盘快捷键的菜单选项
+* 改进控制台模式，提供菜单选项以延长控制台的可见时间，或回看（向上滚动）控制台输出
+* 可加载的调色板数值让UI中的颜色范围更好（并非在所有机型上实现）
+* 当其他曝光值处于“M”模式时，启用内置/外接闪光灯的自动操作
+* 增强的脚本参数UI：@value允许使用命名输入值，而不只是数字
+* 可将脚本设置为始终使用代码中的默认参数值，而非存储的参数
+* 强制、包围曝光和自动ISO的ISO输入现在使用与佳能UI大致相同的单位（“市场”ISO）
+* 新增了一个烦人的“帮助”窗口，它会在<ALT>模式下不断弹出，直到你搞明白如何从CHDK菜单中禁用它
+
+=1.1=
+已过时，发布于July 25 2012。此版本新增的主要功能包括
+* 可加载的二进制模块
+* 重写USB遥控代码
+* 通过CHDK PTP扩展实现“实时取景”
+* 集成chdkde功能（实际上也已加入上一个稳定版）
+
+=1.0=
+已过时，发布于Feb 2012。

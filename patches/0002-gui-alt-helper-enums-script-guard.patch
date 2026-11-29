@@ -1,0 +1,420 @@
+# core/gui.c
+index 7116353..63bab0e 100644
+--- a/core/gui.c
++++ b/core/gui.c
+@@ -91,7 +91,7 @@ const char* gui_change_enum2(const CMenuItem *menu_item, int change)
+ 
+ //-------------------------------------------------------------------
+ 
+-static const char* gui_bracket_values_modes[] = { "Off", "1/3 Ev","2/3 Ev", "1 Ev", "1 1/3Ev", "1 2/3Ev", "2 Ev", "2 1/3Ev", "2 2/3Ev", "3 Ev", "3 1/3Ev", "3 2/3Ev", "4 Ev" };
++static const char* gui_bracket_values_modes[] = { "关", "1/3 Ev","2/3 Ev", "1 Ev", "1 1/3Ev", "1 2/3Ev", "2 Ev", "2 1/3Ev", "2 2/3Ev", "3 Ev", "3 1/3Ev", "3 2/3Ev", "4 Ev" };
+ static const char* gui_bracket_type_modes[] =   { "+/-", "-", "+", "-/+" };
+ 
+ static CMenuItem sd_bracket[2] = {
+@@ -201,10 +201,9 @@ static CMenu remote_submenu = {0x86,LANG_MENU_REMOTE_PARAM_TITLE, remote_submenu
+ 
+ static const char* gui_autoiso_shutter_modes[] = { "Auto", "1/2", "1/4", "1/6", "1/8", "1/15", "1/30", "1/60", "1/125", "1/250", "1/500", "1/1000", "1/2000" };
+ 
+-static const char* gui_autoiso2_shutter_modes[] = { "Off", "1", "1/2","1/4", "1/6", "1/8", "1/12", "1/15", "1/20", "1/25", "1/30",
+-                 	                                "1/40", "1/50", "1/60", "1/80", "1/100", "1/125", "1/160", "1/250", "1/500", "1/1000", "1/2000" };
++static const char* gui_autoiso2_shutter_modes[] = { "关", "1", "1/2","1/4", "1/6", "1/8", "1/12", "1/15", "1/20", "1/25", "1/30", "1/40", "1/50", "1/60", "1/80", "1/100", "1/125", "1/160", "1/200", "1/250", "1/320", "1/400", "1/500", "1/640", "1/800", "1/1000", "1/1250", "1/1600", "1/2000", "1/2500", "1/3200", "1/4000" };
+ 
+-static const char* gui_overexp_ev_modes[] = { "Off", "-1/3 Ev", "-2/3 Ev", "-1 Ev", "-1 1/3Ev", "-1 2/3Ev", "-2 Ev" };
++static const char* gui_overexp_ev_modes[] = { "关", "-1/3 Ev", "-2/3 Ev", "-1 Ev", "-1 1/3Ev", "-1 2/3Ev", "-2 Ev" };
+ 
+ static CMenuItem autoiso_submenu_items[] = {
+     MENU_ITEM   (0x5c,LANG_MENU_AUTOISO_ENABLED,            MENUITEM_BOOL,                                      &conf.autoiso_enable,           0 ),
+@@ -1071,10 +1070,10 @@ void cb_space_mb()
+     conf.space_perc_show=0;
+ }
+ 
+-static const char* gui_space_bar_modes[] =                  { "Don't", "Horizontal", "Vertical"};
++static const char* gui_space_bar_modes[] =                  { "不", "横向", "纵向" };
+ static const char* gui_space_bar_size_modes[] =             { "1/4", "1/2", "1"};
+ static const char* gui_space_bar_width_modes[] =            { "1", "2", "3","4","5","6","7","8","9","10"};
+-static const char* gui_space_warn_type_modes[] =            { "Percent", "MB", "Don't"};
++static const char* gui_space_warn_type_modes[] =            { "百分比", "MB", "不" };
+ 
+ static CMenuItem space_submenu_items[] = {
+     MENU_ITEM   (0x5c,LANG_MENU_SPACE_SHOW_ICON,            MENUITEM_BOOL,                          &conf.space_icon_show,  0 ),
+@@ -1097,7 +1096,7 @@ static CMenu space_submenu = {0x33,LANG_MENU_OSD_SPACE_PARAMS_TITLE, space_subme
+ 
+ //-------------------------------------------------------------------
+ 
+-static const char* gui_dof_show_value_modes[] =             { "Don't", "Separate", "+Separate", "In Misc", "+In Misc" };
++static const char* gui_dof_show_value_modes[] =             { "不", "单独", "+单独", "杂项", "+杂项" };
+ 
+ static CMenuItem dof_submenu_items[] = {
+     MENU_ENUM2  (0x5f,LANG_MENU_OSD_SHOW_DOF_CALC,          &conf.show_dof,     gui_dof_show_value_modes ),
+@@ -1117,7 +1116,7 @@ static CMenu dof_submenu = {0x31,LANG_MENU_DOF_TITLE, dof_submenu_items };
+ //-------------------------------------------------------------------
+ 
+ static const char* gui_zoom_value_modes[] =                 { "X", "FL", "EFL" };
+-static const char* gui_show_values_modes[] =                { "Don't", "Always", "Shoot" };
++static const char* gui_show_values_modes[] =                { "不", "总是", "拍摄" };
+ 
+ static CMenuItem values_submenu_items[] = {
+     MENU_ENUM2  (0x5f,LANG_MENU_OSD_SHOW_MISC_VALUES,       &conf.show_values,  gui_show_values_modes ),
+@@ -1144,10 +1143,10 @@ static CMenu values_submenu = {0x28,LANG_MENU_OSD_VALUES_TITLE, values_submenu_i
+ 
+ //-------------------------------------------------------------------
+ 
+-static const char* gui_show_clock_modes[]=                  { "Don't", "Normal", "Seconds"};
++static const char* gui_show_clock_modes[]=                  { "不", "普通", "秒" };
+ static const char* gui_clock_format_modes[] =               { "24h", "12h"};
+ static const char* gui_clock_indicator_modes[] =            { "PM", "P", "."};
+-static const char* gui_clock_halfpress_modes[] =            { "Full", "Seconds", "Don't"};
++static const char* gui_clock_halfpress_modes[] =            { "完整", "秒", "不" };
+ 
+ static CMenuItem clock_submenu_items[] = {
+     MENU_ENUM2  (0x5f,LANG_MENU_OSD_SHOW_CLOCK,             &conf.show_clock,       gui_show_clock_modes ),
+@@ -1210,7 +1209,7 @@ static const char* gui_video_af_key_enum(int change, __attribute__ ((unused))int
+ }
+ #endif
+ 
+-static const char* gui_show_movie_time_modes[] =            { "Don't", "hh:mm:ss", "KB/s","both"};
++static const char* gui_show_movie_time_modes[] =            { "不", "hh:mm:ss", "KB/s", "两者" };
+ #if CAM_CHDK_HAS_EXT_VIDEO_MENU
+ #if !CAM_VIDEO_QUALITY_ONLY
+     #ifndef CAM_MOVIEREC_NEWSTYLE
+@@ -1349,7 +1348,7 @@ const char* gui_subj_dist_override_value_enum(int change, __attribute__ ((unused
+ 
+ const char* gui_subj_dist_override_koef_enum(int change, __attribute__ ((unused))int arg)
+ {
+-    static const char* modes[] = { "Off", "On", "Inf" };
++    static const char* modes[] = { "关", "开", "无穷" };
+ 	const char *rv = gui_change_simple_enum(&conf.subj_dist_override_koef,change,modes,sizeof(modes)/sizeof(modes[0]));
+     return rv;
+ }
+@@ -1445,13 +1444,13 @@ const char* gui_hhmss_enum(int change, int arg)
+     return buf;
+ }
+ 
+-static const char* gui_override_disable_modes[] =           { "No", "Yes" };
++static const char* gui_override_disable_modes[] =           { "否", "是" };
+ #if CAM_HAS_ND_FILTER
+-static const char* gui_nd_filter_state_modes[] =            { "Off", "In", "Out" };
++static const char* gui_nd_filter_state_modes[] =            { "关", "内", "外" };
+ #endif
+ static const char* gui_fast_ev_step_modes[] =               { "1/6 Ev","1/3 Ev","1/2 Ev", "2/3 Ev","5/6 Ev","1 Ev","1 1/6Ev","1 1/3Ev","1 1/2Ev", "1 2/3Ev","1 5/6Ev","2 Ev","2 1/6Ev","2 1/3Ev","2 1/2Ev", "2 2/3Ev","2 5/6Ev","3 Ev","3 1/6Ev","3 1/3Ev","3 1/2Ev", "3 2/3Ev","3 5/6Ev","4 Ev"};
+ #if CAM_QUALITY_OVERRIDE
+-static const char* gui_fast_image_quality_modes[] =         { "Sup.Fine", "Fine", "Normal", "Off" };
++static const char* gui_fast_image_quality_modes[] =         { "超精细", "精细", "普通", "关" };
+ #endif
+ 
+ #ifdef CAM_HOTSHOE_OVERRIDE
+@@ -1531,7 +1530,7 @@ static CMenuItem sd_override_items[2] = {
+     MENU_ITEM   (0, 0,   MENUITEM_ENUM,                                     gui_subj_dist_override_koef_enum,   0 ),
+ };
+ 
+-static const char* gui_raw_nr_modes[] =                     { "Auto", "Off", "On"};
++static const char* gui_raw_nr_modes[] =                     { "自动", "关", "开"};
+ 
+ static CMenuItem operation_submenu_items[] = {
+     MENU_ENUM2  (0x5f,LANG_MENU_OVERRIDE_DISABLE,           &conf.override_disable, gui_override_disable_modes ),
+@@ -1617,7 +1616,7 @@ static void gui_menuproc_edge_load(__attribute__ ((unused))int arg)
+     libfselect->file_select(LANG_MENU_EDGE_LOAD, EDGE_SAVE_DIR, EDGE_SAVE_DIR, gui_load_edge_selected);
+ }
+ 
+-static const char* gui_edge_pano_modes[] =                  { "Off", "Right", "Down", "Left", "Up", "Free" };
++static const char* gui_edge_pano_modes[] =                  { "关", "右", "下", "左", "上", "自由" };
+ static CMenuItem edge_overlay_submenu_items[] = {
+     MENU_ITEM   (0x5c,LANG_MENU_EDGE_OVERLAY_ENABLE,        MENUITEM_BOOL,          &conf.edge_overlay_enable,  0 ),
+     MENU_ITEM   (0x5c,LANG_MENU_EDGE_FILTER,                MENUITEM_BOOL,          &conf.edge_overlay_filter,  0 ),
+@@ -1764,12 +1763,12 @@ static void cb_change_rotate_osd()
+ }
+ 
+ #ifdef CAM_HAS_CMOS
+-    static const char* gui_temp_mode_modes[] =              { "Off", "Optical", "CMOS", "Battery", "all" };
++    static const char* gui_temp_mode_modes[] =              { "关", "光学", "CMOS", "电池", "全部" };
+ #else
+-    static const char* gui_temp_mode_modes[] =              { "Off", "Optical", "CCD", "Battery", "all" };
++    static const char* gui_temp_mode_modes[] =              { "关", "光学", "CCD", "电池", "全部" };
+ #endif
+-static const char* gui_hide_osd_modes[] =                   { "Don't", "In Playback", "On Disp Press", "Both" };
+-static const char* gui_show_usb_info_modes[] =              { "Off", "Icon", "Text" };
++static const char* gui_hide_osd_modes[] =                   { "不", "回放时", "按DISP", "两者" };
++static const char* gui_show_usb_info_modes[] =              { "关", "图标", "文字" };
+ 
+ static CMenuItem osd_submenu_items[] = {
+     MENU_ITEM(0x5c,LANG_MENU_OSD_SHOW,              MENUITEM_BOOL,          &conf.show_osd, 0 ),
+@@ -1798,9 +1797,9 @@ static CMenu osd_submenu = {0x22,LANG_MENU_OSD_TITLE, osd_submenu_items };
+ 
+ //-------------------------------------------------------------------
+ 
+-static const char* gui_histo_show_modes[] =                 { "Don't", "Always", "Rec", "Shoot" };
++static const char* gui_histo_show_modes[] =                 { "不", "总是", "录制", "拍摄" };
+ static const char* gui_histo_view_modes[]={ "RGB", "Y", "RGB Y",  "R G B", "RGB all", "Y all", "Blend", "Blend Y"};
+-static const char* gui_histo_transform_modes[]={ "Linear", "Log" };
++static const char* gui_histo_transform_modes[]={ "线性", "对数" };
+ 
+ static CMenuItem histo_submenu_items[] = {
+     MENU_ENUM2(0x5f,LANG_MENU_HISTO_SHOW,             &conf.show_histo,     gui_histo_show_modes ),
+@@ -1948,11 +1947,11 @@ void cb_zebra_restore_osd()
+         conf.zebra_restore_screen = 1;
+ }
+ 
+-static const char* gui_zebra_mode_modes[] = { "Blink 1", "Blink 2", "Blink 3", "Solid", "Zebra 1", "Zebra 2" };
++static const char* gui_zebra_mode_modes[] = { "闪1", "闪2", "闪3", "实心", "斑马1", "斑马2" };
+ #ifndef THUMB_FW
+-static const char* gui_zebra_draw_osd_modes[] = { "Nothing", "Histo", "OSD" };
++static const char* gui_zebra_draw_osd_modes[] = { "无", "直方图", "屏显" };
+ #endif
+-static const char* gui_zebra_draw_modes[] =                 { "Don't", "Shoot", "Rec", "Always" };
++static const char* gui_zebra_draw_modes[] =                 { "不", "拍摄", "录制", "总是" };
+ 
+ static CMenuItem zebra_submenu_items[] = {
+     MENU_ENUM2(0x5f,LANG_MENU_ZEBRA_DRAW,             &conf.zebra_draw, gui_zebra_draw_modes ),
+@@ -2060,7 +2059,7 @@ static CMenu menu_font_submenu = {0x28,LANG_MENU_FONT_SETTINGS, menu_font_submen
+ 
+ static const char* gui_user_menu_show_enum(int change, __attribute__ ((unused))int arg)
+ {
+-    static const char* modes[]={ "Off", "On", "On Direct" };
++    static const char* modes[]={ "关", "开", "直接开" };
+ 
+     void set_usermenu_state();
+     set_usermenu_state();
+@@ -2145,7 +2144,7 @@ static const char* gui_extra_button_enum(int change, __attribute__ ((unused))int
+ 
+ static const char* gui_raw_toggle_enum(int change, __attribute__ ((unused))int arg)
+ {
+-    static const char* raw_toggle[]={ "Off", "On", "On+OSD" };
++    static const char* raw_toggle[]={ "关", "开", "开+屏显" };
+ 
+     gui_enum_value_change(&conf.enable_raw_shortcut,change,sizeof(raw_toggle)/sizeof(raw_toggle[0]));
+ 
+@@ -2254,7 +2253,7 @@ void set_usermenu_state()
+ 
+ const char* gui_on_off_enum(int change, int *conf_val)
+ {
+-    static const char* modes[]={ "Off", "On"};
++    static const char* modes[]={ "关", "开"};
+     return gui_change_simple_enum(conf_val,change,modes,sizeof(modes)/sizeof(modes[0]));
+ }
+ 
+@@ -2506,6 +2505,11 @@ gui_handler* gui_set_mode(gui_handler *mode)
+ 
+ #ifdef CAM_DISP_ALT_TEXT
+ 
++// ALT 帮助面板的固定宽度：原来靠 %35s 补空格撑满，中文改成按像素填充
++#define ALT_HELPER_KEYW (6*FONT_WIDTH)   // 左列宽度（DISP / DOWN / MENU* / RIGHT 都放得下）
++static int alt_helper_w = 0;             // 面板宽度（像素）
++static int alt_helper_ylim = 0;          // 面板下边界：底部留一行给脚本名，避免遮挡
++
+ static int is_menu_shortcut = 0;
+ 
+ static char* gui_shortcut_text(int button)
+@@ -2534,28 +2538,63 @@ static char* gui_shortcut_text(int button)
+     }
+ }
+ 
+-static int shortcut_text(int x, int y, int button, int func_str, const char *state, twoColors col)
++// 一行两段：左边一段左对齐、右边一段右对齐，中间用底色填满
++static void alt_helper_pair(int x, int y, const char *left, const char *right, twoColors col)
+ {
+-    buf[0] = 0;
+-    if (state)
++    if (y + rbf_font_height() > alt_helper_ylim) return;
++
++    if (!right || !*right)
+     {
+-        sprintf(buf,"%-5s %20s",gui_shortcut_text(button),lang_str(func_str));
+-        buf[26] = 0;
+-        sprintf(buf+strlen(buf)," [%6s",state);
+-        buf[34] = 0;
+-        strcat(buf,"]");
++        rbf_draw_string_len(x, y, alt_helper_w, left, col);
++        return;
+     }
+-    else if (button)
++
++    // 同样一次画完：左段 + 填充空格 + 右段。空格自带底色，避免"先擦后写"造成的闪烁。
++    int spw = rbf_char_width(' ');
++    if (spw < 1) spw = 4;
++    int pad = (alt_helper_w - rbf_str_width(left) - rbf_str_width(right)) / spw;
++    if (pad < 1) pad = 1;
++
++    int i = sprintf(buf, "%s", left);
++    while (pad-- > 0 && i < (int)sizeof(buf) - 2) buf[i++] = ' ';
++    buf[i] = 0;
++    strcat(buf, right);
++    rbf_draw_string_len(x, y, alt_helper_w, buf, col);
++}
++// 一行：左列键名左对齐，右列"描述 [状态]"右对齐；两者之间用底色填满
++static int shortcut_text(int x, int y, int button, int func_str, const char *state, twoColors col)
++{
++    if (y + rbf_font_height() > alt_helper_ylim)     // 放不下就停，不压到底部
++        return y;
++
++    char desc[96];
++    if (state)
++        sprintf(desc, "%s [%s]", lang_str(func_str), state);
++    else
++        sprintf(desc, "%s", lang_str(func_str));
++
++    // 一次画完整行：键名 + 若干空格 + 描述。
++    // 空格本身就会把底色填上，所以不需要"先擦后写"，右列不会闪。
++    if (button)
+     {
+-        sprintf(buf,"%-5s %29s",gui_shortcut_text(button),lang_str(func_str));
++        const char *key = gui_shortcut_text(button);
++        int spw = rbf_char_width(' ');
++        if (spw < 1) spw = 4;
++        int pad = (alt_helper_w - rbf_str_width(key) - rbf_str_width(desc)) / spw;
++        if (pad < 1) pad = 1;
++
++        int i = sprintf(buf, "%s", key);
++        while (pad-- > 0 && i < (int)sizeof(buf) - 2) buf[i++] = ' ';
++        buf[i] = 0;
++        strcat(buf, desc);
++        rbf_draw_string_len(x, y, alt_helper_w, buf, col);
+     }
+     else
+     {
+-        sprintf(buf,"%-35s",lang_str(func_str));
++        rbf_draw_string_len(x, y, alt_helper_w, desc, col);
+     }
+-    buf[35] = 0;
+-    draw_string(x, y, buf, col);
+-    return y + FONT_HEIGHT;
++
++    return y + rbf_font_height();
+ }
+ 
+ static int gui_helper_displayat = 0;
+@@ -2582,31 +2621,29 @@ static void gui_draw_alt_helper()
+ 
+     is_menu_shortcut = 0;
+ 
+-    int y = FONT_HEIGHT;
+-    int x = ((camera_screen.width/2)-(FONT_WIDTH*35/2));
++    int x = FONT_WIDTH;
++    alt_helper_w = camera_screen.width - 2*FONT_WIDTH;
++    alt_helper_ylim = camera_screen.height - FONT_HEIGHT;   // 底部那行要留给脚本名
++    int y = rbf_font_height();
+ 
+     twoColors col = user_color(conf.menu_color);
+     twoColors hdr_col = user_color(conf.menu_title_color);
+ 
+-    sprintf(buf,lang_str(LANG_HELP_HEADER),
+-            lang_str(LANG_HELP_ALT_SHORTCUTS),
+-            (conf.user_menu_enable && conf.user_menu_as_root)?lang_str(LANG_HELP_USER_MENU):lang_str(LANG_HELP_CHDK_MENU)); 
+-    buf[35] = 0;
+-    draw_string(x, y, buf, hdr_col);
+-    y += FONT_HEIGHT;
++    alt_helper_pair(x, y, lang_str(LANG_HELP_ALT_SHORTCUTS),
++                    (conf.user_menu_enable && conf.user_menu_as_root)?lang_str(LANG_HELP_USER_MENU):lang_str(LANG_HELP_CHDK_MENU),
++                    hdr_col);
++    y += rbf_font_height();
+ 
+     if (conf.user_menu_enable)
+     {
+-        sprintf(buf,lang_str(LANG_HELP_HEADER),
+-                lang_str(LANG_HELP_HALF_PRESS),
+-                (conf.user_menu_enable && conf.user_menu_as_root)?lang_str(LANG_HELP_CHDK_MENU):lang_str(LANG_HELP_USER_MENU)); 
+-        buf[35] = 0;
+-        draw_string(x, y, buf, col);
+-        y += FONT_HEIGHT;
++        alt_helper_pair(x, y, lang_str(LANG_HELP_HALF_PRESS),
++                        (conf.user_menu_enable && conf.user_menu_as_root)?lang_str(LANG_HELP_CHDK_MENU):lang_str(LANG_HELP_USER_MENU),
++                        col);
++        y += rbf_font_height();
+     }
+ 
+-    draw_string(x, y, lang_str(LANG_HELP_SCRIPTS), col);
+-    y += FONT_HEIGHT;
++    rbf_draw_string_len(x, y, alt_helper_w, lang_str(LANG_HELP_SCRIPTS), col);
++    y += rbf_font_height();
+ 
+ #if !defined(CAM_HAS_MANUAL_FOCUS) && defined(SHORTCUT_MF_TOGGLE)
+     y = shortcut_text(x, y, SHORTCUT_MF_TOGGLE,LANG_HELP_MANUAL_FOCUS,gui_on_off_enum(0,&conf.subj_dist_override_koef), col);
+@@ -2615,8 +2652,8 @@ static void gui_draw_alt_helper()
+     if (shooting_get_common_focus_mode())           // Check in manual focus mode
+     {
+         sprintf(buf,lang_str(LANG_HELP_FOCUS),gui_shortcut_text(SHORTCUT_SET_INFINITY),gui_shortcut_text(SHORTCUT_SET_HYPERFOCAL));
+-        draw_string(x, y, buf, col);
+-        y += FONT_HEIGHT;
++        rbf_draw_string_len(x, y, alt_helper_w, buf, col);
++        y += rbf_font_height();
+     }
+ 
+ #if !CAM_HAS_ERASE_BUTTON
+@@ -2635,17 +2672,29 @@ static void gui_draw_alt_helper()
+ #endif
+     }
+     else
+-        y = shortcut_text(x, y, SHORTCUT_TOGGLE_RAW,LANG_MENU_RAW_SAVE,(conf.save_raw?(conf.dng_raw?"DNG":"RAW"):"Off"), col);
++        y = shortcut_text(x, y, SHORTCUT_TOGGLE_RAW,LANG_MENU_RAW_SAVE,(conf.save_raw?(conf.dng_raw?"DNG":"RAW"):"关"), col);
+ #else
+ #ifdef OPT_DEBUGGING
+     if (conf.debug_shortcut_action)
+         y = shortcut_text(x, y, SHORTCUT_TOGGLE_RAW,LANG_MENU_DEBUG_SHORTCUT_ACTION,gui_debug_shortcut_modes[conf.debug_shortcut_action], col);
+     else
+ #endif
+-        y = shortcut_text(x, y, SHORTCUT_TOGGLE_RAW,LANG_MENU_RAW_SAVE,(conf.save_raw?(conf.dng_raw?"DNG":"RAW"):"Off"), col);
++        y = shortcut_text(x, y, SHORTCUT_TOGGLE_RAW,LANG_MENU_RAW_SAVE,(conf.save_raw?(conf.dng_raw?"DNG":"RAW"):"关"), col);
+ #endif
+ 
+-    y = shortcut_text(x, y, 0 ,LANG_HELP_HALF_PRESS, 0, hdr_col);
++    // 先把后面要用到的按键名过一遍，确定是否存在 KEY_MENU 快捷键
++    // （这样就能把"ALT 模式不可用"的提示挪到本行右侧，省一行）
++    if (conf.enable_shortcuts)
++    {
++        gui_shortcut_text(SHORTCUT_DISABLE_OVERRIDES);
++        gui_shortcut_text(SHORTCUT_TOGGLE_HISTO);
++        gui_shortcut_text(SHORTCUT_TOGGLE_ZEBRA);
++        gui_shortcut_text(SHORTCUT_TOGGLE_OSD);
++    }
++
++    alt_helper_pair(x, y, lang_str(LANG_HELP_HALF_PRESS),
++                    is_menu_shortcut ? lang_str(LANG_HELP_NOT_ALT) : 0, hdr_col);
++    y += rbf_font_height();
+ 
+     if ( conf.enable_shortcuts)
+     {
+@@ -2662,8 +2711,7 @@ static void gui_draw_alt_helper()
+     if (conf.hide_osd == 0)
+         y = shortcut_text(x, y, KEY_DISPLAY, LANG_HELP_HIDE_OSD, 0, col);
+ 
+-    if (is_menu_shortcut)
+-        y = shortcut_text(x, y, 0 ,LANG_HELP_NOT_ALT, 0, col);
++
+ }
+ 
+ #endif
+@@ -2792,17 +2840,31 @@ static void sd_override(int direction)
+ 
+ static int alt_mode_script_run()
+ {
++    // 快门全按原本是"单击即运行脚本"，ALT 模式下太容易误触（对焦后半按变全按就跑了）。
++    // 改成：600ms 内连按两下才运行。单击/长按都不再触发，方向键快捷键不受影响。
++    static int shoot_click_tick = 0;
+     int remote_script_start_ready = 0;
+ 
+     // Start the current script if script_start is enabled, we are in <ALT> mode and there is a pulse longer than 100mSec on USB port
+     if (conf.remote_enable && conf.remote_enable_scripts && get_usb_power(SINGLE_PULSE) > 5)
+         remote_script_start_ready=1;
+ 
+-    // Start a script if the shutter button pressed in <ALT> mode (kdb_blocked) or USB remote sequence not running
+-    //  or if script start on <ALT> enabled and this is the first pass through <ALT> mode
+-    if ( kbd_is_key_clicked(KEY_SHOOT_FULL) || remote_script_start_ready || script_run_on_alt_flag ) 
++    if (kbd_is_key_clicked(KEY_SHOOT_FULL))
++    {
++        int now = get_tick_count();
++        if (shoot_click_tick && (now - shoot_click_tick) < 600)
++        {
++            shoot_click_tick = 0;
++            script_run_on_alt_flag = 0;
++            script_start_gui(0);
++            return 1;
++        }
++        shoot_click_tick = now;
++    }
++
++    if (remote_script_start_ready || script_run_on_alt_flag)
+     {
+-        script_run_on_alt_flag = 0 ;
++        script_run_on_alt_flag = 0;
+         script_start_gui(0);
+         return 1;
+     }

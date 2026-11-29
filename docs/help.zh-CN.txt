@@ -1,0 +1,35 @@
+这是首次使用CHDK时的帮助。
+
+退出本指南请按PRINT
+再次阅读本指南：Miscelanous Stuff - Show HELP（杂项 - 显示帮助）
+
+   ===== 新手指南 =====
+按'PRINT'切换到ALT模式。
+
+在ALT模式下：
+ Print - 关闭ALT模式
+ Shoot - 运行当前脚本
+ Menu - 进入CHDK菜单
+ Set  - 进入脚本菜单
+
+在菜单中：
+ Up, Down, JogDial - 导航
+ Left, Right - 进入子菜单/更改数值
+ Disp - 返回上一级菜单
+ Zoom - 更改增量值
+ Set - 切换数值/切换编辑模式
+ Menu - 关闭CHDK菜单
+
+编辑菜单项时：
+ Left, Right,JogDial - 数值改变1
+ Up,Down - 数值改变10
+ Menu - 关闭/开启该功能
+ Set - 接受更改
+ Disp - 取消更改
+
+FileBrowser（文件浏览器）：
+  Up,Down - 导航
+  Set - 默认动作/进入目录
+  Menu - 退出
+  Right - 标记/取消标记
+  Left - 弹出菜单（menu - 取消）

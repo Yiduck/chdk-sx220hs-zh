@@ -1,0 +1,30 @@
+# modules/gui_osd_edit.c
+index aa735f6..0f3e433 100644
+--- a/modules/gui_osd_edit.c
++++ b/modules/gui_osd_edit.c
+@@ -58,7 +58,7 @@ static int step;
+ //-------------------------------------------------------------------
+ void gui_osd_draw()
+ {
+-    char osd_buf[64];
++    char osd_buf[96];   // 中文一条标题最多约 3 倍字节，留足
+ 
+     if (osd_to_draw)
+     {
+@@ -80,8 +80,14 @@ void gui_osd_draw()
+                            MAKE_COLOR(COLOR_GREEN,COLOR_GREEN), RECT_BORDER1);
+         }
+         sprintf(osd_buf, " %s:  x:%d y:%d s:%d f:%d:%d ", lang_str(osd[curr_item].title), osd[curr_item].pos->x, osd[curr_item].pos->y, step, xscale, yscale);
+-        draw_string(0, (osd[curr_item].pos->x<strlen(osd_buf)*FONT_WIDTH+4 && osd[curr_item].pos->y<FONT_HEIGHT+4)?camera_screen.height-FONT_HEIGHT:0,
+-                    osd_buf, MAKE_COLOR(COLOR_RED, COLOR_WHITE));
++        // 标题可能是 UTF-8 中文，必须走 RBF 字体（内置 8x16 按字节画会乱码）
++        {
++            int barh = rbf_font_height();
++            int barw = rbf_str_width(osd_buf);
++            int bary = (osd[curr_item].pos->x < barw + 4 && osd[curr_item].pos->y < barh + 4)
++                       ? camera_screen.height - barh : 0;
++            rbf_draw_string(0, bary, osd_buf, MAKE_COLOR(COLOR_RED, COLOR_WHITE));
++        }
+         osd_to_draw = 0;
+     }
+ }

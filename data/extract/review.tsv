@@ -1,0 +1,660 @@
+1	Main Menu	主菜单
+2	RAW (digital negative)	RAW（数字负片）
+3	OSD Settings	屏显设置
+4	Histogram (exposure graph)	直方图（曝光图）
+5	Zebra (show over & under exposure)	斑马线（显示过/欠曝）
+6	Script (program your camera)	脚本（为相机编程）
+7	Color Settings	颜色设置
+8	Miscellaneous Stuff	其他杂项
+9	Debug Parameters	调试参数
+10	Reset Options to Default...	重置选项为默认...
+11	Save Options Now...	立即保存选项...
+12	Back	返回
+13	RAW	RAW
+14	Save RAW	保存RAW
+15	Tools	工具
+16	Only First RAW in Series	仅连拍首张RAW
+17	RAW File Folder	RAW文件夹
+18	RAW File Prefix	RAW文件名前缀
+19	RAW File Extension	RAW扩展名
+20	OSD	OSD
+21	Show OSD	显示屏显
+22	Show State Displays	显示状态信息
+23	Show Misc Values	显示杂项数值
+24	 Zoom Value	 变焦值
+25	Show DOF Calculator	显示景深计算器
+26	Show Clock	显示时钟
+27	OSD Layout Editor	屏显布局编辑
+28	Battery	电池
+29	Histogram	直方图
+30	Show Live Histogram	显示实时直方图
+31	Histogram Layout	直方图布局
+32	Histogram Mode	直方图模式
+33	Show Histogram Over/Under EXP	直方图显示过/欠曝
+34	Ignore Boundary Peaks	忽略边界峰值
+35	Auto Magnify	自动放大
+36	Zebra	斑马线
+37	Draw Zebra	绘制斑马线
+38	Zebra Mode	斑马线模式
+39	UnderExposure Threshold	欠曝阈值
+40	OverExposure Threshold	过曝阈值
+41	Restore Original Screen	恢复原屏幕
+42	Restore OSD	恢复屏显
+43	Draw Over Zebra	叠加斑马线
+44	Script	脚本
+45	Load Script from File...	从文件载入脚本...
+46	Script Shoot Delay (.1s)	脚本快门延时(0.1s)
+47	Current Script	当前脚本
+48	Script Parameters	脚本参数
+49	Color Settings	颜色设置
+50	Language...	语言...
+51	OSD Codepage	屏显代码页
+52	Menu RBF Font...	菜单RBF字体...
+53	Colors	颜色
+54	OSD Text	屏显文字
+55	OSD Background	屏显背景
+56	Histogram	直方图
+57	Histogram Background	直方图背景
+58	Histogram Border	直方图边框
+59	Histogram EXP Markers	直方图曝光标记
+60	Zebra Underexposure	斑马线欠曝
+61	Zebra Overexposure	斑马线过曝
+62	Battery Icon	电池图标
+63	Menu Text	菜单文字
+64	Menu Background	菜单背景
+65	Text Reader Text	文本阅读器文字
+66	Text Reader Background	文本阅读器背景
+67	Miscellaneous	杂项
+68	File Browser	文件浏览器
+69	Calendar	日历
+70	Text File Reader	文本阅读器
+71	Games	游戏
+72	Flashlight	屏幕照明
+73	Show Splash Screen on Load	载入时显示启动画面
+74	Use Zoom Buttons for MF	变焦键用于手动对焦
+75	<ALT> Mode Button	<ALT>模式键
+76	Draw Palette	绘制调色板
+77	Show Build Info	显示构建信息
+78	Show Memory Info	显示内存信息
+79	Debug	调试
+80	Debug data display	调试数据显示
+81	PropCase/ParamsData Page	PropCase/参数数据页
+82	Show Misc. Values	显示杂项数值
+83	Memory Browser	内存浏览器
+84	ALT +/- debug action	ALT+/-调试操作
+85	Make Card Bootable...	使存储卡可启动...
+86	Battery showing settings	电池显示设置
+87	Battery MAX Voltage (mV)	电池最高电压(mV)
+88	Battery MIN Voltage (mV)	电池最低电压(mV)
+90	Show Battery Percent	显示电池百分比
+91	Show Battery Voltage	显示电池电压
+92	Show Battery Icon	显示电池图标
+93	Text File Reader	文本阅读器
+94	Open New File...	打开新文件...
+95	Open Last Opened File	打开上次的文件
+96	Select RBF Font	选择RBF字体
+97	Codepage	代码页
+98	Wrap by Words	按词换行
+99	Enable Autoscroll	开自动滚屏
+100	Autoscroll Delay (sec)	自动滚屏延时（秒）
+101	Rotate OSD	旋转屏显
+102	Reversi	黑白棋
+103	Sokoban	推箱子
+104	*** Reset Options ***	*** 重置选项 ***
+105	Are you SURE to reset\noptions to default?	确定要重置\n选项为默认值？
+106	*** Build Info ***	*** 构建信息 ***
+107	CHDK Ver: %s %s\nRevision: %s\nDate:    %s\nTime:    %s\nCamera:  %s\nFW Vers: %s\nCompiler: %s	CHDK版本: %s %s\n修订: %s\n日期:    %s\n时间:    %s\n相机:  %s\n固件版本: %s\n编译器: %s
+108	*** Memory Info ***	*** 内存信息 ***
+109	Free Memory: %d bytes\nCHDK size:   %d bytes\nloaded at: 0x%X	空闲内存: %d 字节\nCHDK大小:   %d 字节\n载入地址: 0x%X
+110	*** Information ***	*** 信息 ***
+111	Please switch your camera\nto PLAY mode\nand try again. :)	请将相机切换到\nPLAY模式\n再试一次。:)
+112	File Browser	文件浏览器
+113	Select Script File	选择脚本文件
+114	Select Text File	选择文本文件
+115	Select RBF-Font File	选择RBF字体文件
+116	Select Language File	选择语言文件
+117	January	一月
+118	February	二月
+119	March	三月
+120	April	四月
+121	May	五月
+122	June	六月
+123	July	七月
+124	August	八月
+125	September	九月
+126	October	十月
+127	November	十一月
+128	December	十二月
+129	Mon	周一
+130	Tue	周二
+131	Wed	周三
+132	Thu	周四
+133	Fri	周五
+134	Sat	周六
+135	Sun	周日
+136	Today:	今天：
+137	Ok	好
+138	Yes	是
+139	No	否
+140	Cancel	取消
+141	Histogram	直方图
+142	DOF Calc	景深计算
+143	State Displays	状态显示
+144	Misc Values	杂项数值
+145	Batt Icon	电池图标
+146	Batt Text	电池文字
+147	Clock	时钟
+148	Press SET to draw particular color	按SET绘制该颜色
+149	       Press MENU to exit         	       按MENU退出         
+150	Color	颜色
+151	Use %s to select color	用%s选择颜色
+152	*** Game Results ***	*** 游戏结果 ***
+153	You won the game! :)	你赢了！:)
+154	You lost the game! :(	你输了！:(
+155	Draw! :/	平局！:/
+156	*** Wrong move ***	*** 非法走子 ***
+157	You can't place here!	这里不能落子！
+158	This cell is not empty!	该格不是空的！
+163	*** About ***	*** 关于 ***
+164	  Level	  关卡
+165	  Moves	  步数
+166	*** Finished ***	*** 完成 ***
+167	YES!\n  You did it!  	YES!\n  你做到了！  
+168	*** STARTED ***	*** 开始 ***
+169	*** INTERRUPTED ***	*** 已中断 ***
+170	*** FINISHED ***	*** 已结束 ***
+171	*** Erase Directory ***	*** 删除目录 ***
+172	Are you SURE to delete\nALL files from\nselected directory?	确定要删除\n所选目录中的\n全部文件？
+173	*** Delete File ***	*** 删除文件 ***
+174	Are you SURE to delete\nselected file?	确定要删除\n所选文件？
+175	Benchmark	性能测试
+176	Calculating...	计算中...
+177	CPU           :	CPU           :
+178	Screen	屏幕
+179	Write       :	写入        :
+180	Read        :	读取        :
+181	Memory	内存
+182	Flash-Card	闪存卡
+183	Write (RAW) :	写入(RAW)   :
+184	Write (Mem) :	写入(内存)  :
+185	Write (64k) :	写入(64k)   :
+186	Read  (64k) :	读取(64k)   :
+187	Disable LCD Off	禁止LCD关闭
+188	Cut	剪切
+189	Copy	复制
+190	Paste	粘贴
+191	Delete	删除
+192	Select Inverse	反向选择
+193	*** Cut files ***	*** 剪切文件 ***
+194	Are you SURE to cut\n%d selected files\nfrom %s/?	确定要剪切\n选中的%d个文件\n从%s/？
+195	*** Copy files ***	*** 复制文件 ***
+196	Are you SURE to copy\n%d selected files\nfrom %s/?	确定要复制\n选中的%d个文件\n从%s/？
+197	*** Delete files ***	*** 删除文件 ***
+198	Are you SURE to delete\n%d selected files?	确定要删除\n选中的%d个文件？
+199	Please wait...	请稍候...
+200	Show Grid Lines	显示网格线
+201	Load Grid from File...	从文件载入网格...
+202	Grid Lines	网格线
+203	Grid	网格
+204	Select Grid File	选择网格文件
+205	Current Grid	当前网格
+206	Dark Frame Subtraction	暗帧扣除
+207	Override Grid Colors	强制网格颜色
+208	Line Color	线条颜色
+209	Fill Color	填充颜色
+210	DOF Calculator	景深计算器
+211	DOF Calculator	景深计算器
+212	Canon Subj. Dist. as Near Limit	用佳能主体距离作近景限
+213	Use EXIF Subj. Dist. (PC65)	用EXIF主体距离(PC65)
+214	Show Subj. Dist. in Misc.	杂项显示主体距离
+215	Show Near Limit in Misc.	杂项显示近景限
+216	Show Far Limit in Misc.	杂项显示远景限
+217	Show Hyperfocal Dist. in Misc.	杂项显示超焦距
+218	Show Depth of Field in Misc.	杂项显示景深
+219	Miscellaneous Values	杂项数值
+220	Miscellaneous Values	杂项数值
+221	Show in Review Mode	回放模式显示
+222	Show Zoom	显示变焦
+223	Show 'Real' Aperture	显示实际光圈
+224	Show 'Real' ISO	显示实际ISO
+225	Show 'Market' ISO	显示标称ISO
+226	 Show ISO only in AutoISO Mode	 仅自动ISO模式显示ISO
+227	Show Set Exposure Ev (Tv+Av)	显示曝光设定EV(Tv+Av)
+228	Show Measured Ev (Bv+Sv)	显示实测EV(Bv+Sv)
+229	Show Set Bv (Brightness Value)	显示设定Bv（亮度值）
+230	Show Measured Bv	显示实测Bv
+231	Show Overexp. Value (No Flash!)	显示过曝值（无闪光！）
+232	Show Scene Luminance	显示场景亮度
+233	Video Parameters	视频参数
+234	Video Parameters	视频参数
+235	Video Mode	视频模式
+236	Video Bitrate	视频码率
+237	Video Quality	视频画质
+238	Enhanced Photo Operations	增强照片操作
+239	Enhanced Photo Operations	增强照片操作
+240	  Ev Step Value	  EV步长
+241	  Long Exp. Value	  长曝光值
+242	Override Av	强制Av
+243	Override ISO	强制ISO
+244	  Short Exp. Value	  短曝光值
+245	Override Subj. Dist.	强制主体距离
+246	  Change by +/-	  用+/-调整
+247	Bracketing in Continuous Mode	连拍模式包围曝光
+248	Bracketing in Continuous Mode	连拍模式包围曝光
+249	TV Bracketing	快门包围曝光
+250	AV Bracketing	光圈包围曝光
+251	ISO Bracketing	ISO包围曝光
+253	Subj. Dist. Bracket (mm)	主体距离包围(mm)
+255	Bracketing Type	包围曝光类型
+256	Autostart	自动启动
+257	Enable Remote	开遥控
+258	Enabling Lua Native Calls may allow\nscripts to damage your camera.\nIf you aren't sure\ndon't enable this.\n\nDo you want to enable Native Calls?	启用Lua原生调用或使\n脚本损坏相机。\n不确定就别启用。\n\n要启用原生调用吗？
+259	Enable Lua Native Calls?	启用Lua原生调用？
+260	*** TERMINATED ***	*** 已终止 ***
+261	*** Autostart ***	*** 自动启动 ***
+262	Enable Unsafe IO?	启用不安全IO？
+263	Enabling 'unsafe IO' will allow\nCHDK to perform some IO while also\nrecording video. This may cause\ncrashes, or lockups of your camera.\n\nDo you want to enable 'unsafe IO'?	启用'不安全IO'会让\nCHDK在录像时也执行\n某些IO，可能导致\n相机崩溃或死机。\n\n要启用'不安全IO'吗？
+264	Disable Overrides on Startup	启动时关强制
+265	Show Canon Overexp. Value	显示佳能过曝值
+266	RAW develop	RAW显影
+267	Please switch camera\ninto record mode and take\none shot.	请把相机切到\n拍摄模式并拍\n一张照片。
+268	Select RAW file	选择RAW文件
+269	RAW sum	RAW求和
+270	RAW average	RAW平均
+271	Not enough memory card space:\n%dM required, %dM available.	存储卡空间不足：\n需要%dM，可用%dM。
+272	Show OSD in Review Mode	回放模式显示屏显
+273	Task List start	任务列表启动
+274	Show Hidden Files	显示隐藏文件
+275	Disable Bracketing on Startup	启动时关包围曝光
+276	Create card with two partitions	创建双分区卡
+277	Swap partitions	交换分区
+278	This DESTROYS ALL INFORMATION\non card. Continue?	这会销毁卡上\n全部数据。继续？
+279	This card has only one partition.	此卡只有一个分区。
+280	Error	错误
+281	Warning	警告
+282	Information	信息
+283	RGB zebra (overexp. only)	RGB斑马线（仅过曝）
+284	ND filter state	减光镜状态
+285	Show Histo Ev Grid	显示直方图EV网格
+286	OSD Warning	屏显警告
+287	OSD Warning Background	屏显警告背景
+288	Remaining Space Icon Color	剩余空间图标颜色
+289	Show Filespace Icon	显示剩余空间图标
+290	Remaining Space	剩余空间
+291	Show Filespace in Percent	剩余空间显示百分比
+292	Show Filespace in MB	剩余空间显示MB
+293	Filespace Text	剩余空间文字
+294	  Show RAW shoot remain	  显示RAW可拍张数
+295	Remaining RAW	RAW剩余
+296	Show RAW state	显示RAW状态
+297	Show values in video	录像时显示数值
+298	Override Tv     type ->	强制Tv     类型 ->
+299	User Menu Enable	启用用户菜单
+300	User Menu	用户菜单
+301	User Menu Edit	编辑用户菜单
+302	 Adapter Lens Scale, 100=1x	 转接镜倍率,100=1x
+303	Show Space Bar	显示空间条
+304	  Size on screen	  屏幕尺寸
+305	  Width/Height	  宽/高
+306	  Percent Threshold	  百分比阈值
+307	  MB Threshold	  MB阈值
+308	Warning Unit	警告单位
+309	  Warning threshold	  警告阈值
+310	Enable Optical Zoom	开光学变焦
+311	Clock	时钟
+312	Clock Settings	时钟设置
+313	Clock format	时钟格式
+314	Remaining Space Background Color	剩余空间背景色
+315	12h clock indicator	12小时制标识
+316	@Shutter halfpress show	@半按快门显示
+317	Raw showing settings	RAW显示设置
+318	Raw	RAW
+319	Filespace showing settings	剩余空间显示设置
+320	Filespace	剩余空间
+321	Custom Auto ISO	自定义自动ISO
+322	Custom Auto ISO	自定义自动ISO
+323	Enable Custom Auto ISO	开自定义自动ISO
+324	Minimum Shutter speed	最低快门速度
+325	User Factor (1/FL/factor)	用户系数(1/FL/系数)
+326	IS Factor (Tv*factor)	IS系数(Tv*系数)
+327	Max ISO HI	最大ISO HI
+328	Max ISO AUTO	最大ISO AUTO
+329	Min ISO	最小ISO
+330	Menu Title Text Color	菜单标题文字颜色
+331	Menu Title Background Color	菜单标题背景色
+332	Cursor Text Color	光标文字颜色
+333	Cursor Background Color	光标背景颜色
+334	Center Menu	居中菜单
+335	Mute during zooming	变焦时静音
+336	Manual bad pixel removal	手动坏点去除
+337	Off	关
+338	Averag.	平均
+339	RAWconv	RAW转换
+340	Override	强制
+341	Override Background	强制背景色
+342	Disable Overrides	关强制
+343	  Include AutoIso & Bracketing?	  含自动ISO和包围？
+344	  Hide in ?	  隐藏于？
+345	Disable @ Video Rec?	录像时关@？
+346	Show remaining videotime?	显示剩余录像时间？
+347	  Refreshrate (~sec)	  刷新率（约秒）
+348	Remaining video time	剩余录像时间
+349	Clear videoparams on Start?	启动时清空视频参数？
+350	Enable Fast Ev switch?	开快速EV切换？
+352	EV correction	EV校正
+353	Are you SURE to delete ALL\nRAW files without corresponding JPG\nin DCIM folder?	确定要删除DCIM中\n所有无对应JPG的\nRAW文件？
+354	Are you SURE to delete ALL\nRAW files without corresponding JPG\nin selected folder?	确定要删除所选文件夹中\n所有无对应JPG的\nRAW文件？
+355	Are you SURE to delete RAW files\nwithout corresponding JPG?\n(Excluding marked)	确定要删除无对应JPG的\nRAW文件？\n（不含已标记）
+356	Purge RAW feature\ndoes not apply to this item	清除RAW功能\n不适用于此项
+357	*** Purge RAW files ***	*** 清除RAW文件 ***
+358	Purge RAW	清除RAW
+359	User Menu as Root	用户菜单作主菜单
+360	Symbol font	符号字体
+361	Select Symbol file	选择符号文件
+362	Enable Symbols	开符号
+363	Symbol Text Color	符号文字颜色
+364	Symbol Background Color	符号背景颜色
+365	Custom curves	自定义曲线
+366	Custom curves	自定义曲线
+367	Load curve profile...	载入曲线配置...
+368	Enable curve	开曲线
+369	Select curve file	选择曲线文件
+370	Edge overlay	边缘叠加
+371	Edge overlay (panorama tool)	边缘叠加（全景工具）
+372	Enable edge overlay	开边缘叠加
+373	Edge overlay threshold	边缘叠加阈值
+374	Edge overlay color	边缘叠加颜色
+375	Remote Parameters	遥控参数
+376	Remote Parameters	遥控参数
+377	Enable Synchable Remote	开同步遥控
+378	Enable Synch	开同步
+379	Enable Synch Delay	开同步延时
+380	Synch Delay 0.1ms	同步延时0.1ms
+382	AF key	AF键
+383	Load default param values	载入默认参数值
+384	Saved Parameters Set	已存参数组
+385	Disable Raw @ Sports	运动模式关RAW
+386	Disable Raw @ Burst	连拍模式关RAW
+387	Disable Raw @ EV Bracketing	EV包围时关RAW
+388	Disable Raw @ Timer	定时模式关RAW
+389	Exceptions	例外
+390	RAW Exceptions Menu	RAW例外菜单
+391	Warn when Exception?	例外时警告？
+392	Auto select 1st entry @ menu	菜单自动选首项
+393	Time-out (0.1s)	超时(0.1s)
+394	synchable remote	同步遥控
+395	Fast Video Control?	快速视频控制？
+396	Temperature	温度
+397	Show temperature?	显示温度？
+398	Video Quality Control?	视频画质控制？
+401	Startup sound	启动声音
+402	RAW operations prefix	RAW操作前缀
+403	RAW operations extension	RAW操作扩展名
+404	Subtract input dark value	减去输入暗值
+405	Subtract output dark value	减去输出暗值
+406	from	来自
+407	...%d more files	...另有%d个文件
+408	Subtract	减去
+409	Sub from marked	从标记中减去
+410	Save params	保存参数
+411	Video Ev display	视频EV显示
+415	Add RAW suffix	加RAW后缀
+416	  in Fahrenheit	  华氏温度
+417	Load Edge Overlay	载入边缘叠加
+418	Save Edge Overlay	保存边缘叠加
+419	Enable in Play	回放时开
+421	Load+Set Zoom	载入并设变焦
+422	Panorama Mode	全景模式
+423	Rear curtain flash sync	后帘闪光同步
+424	DNG format	DNG格式
+425	RAW buffer cached	RAW缓冲已缓存
+426	Cannot load CHDK/badpixel.bin\nUse 'Create badpixel.bin' first	无法载入CHDK/badpixel.bin\n请先'创建badpixel.bin'
+427	Show raw saving time	显示RAW保存时间
+428	Connect 4	四子棋
+429	Opponent:	对手：
+430	Human	人类
+431	Player 1 won the game	玩家1获胜
+432	Player 2 won the game	玩家2获胜
+433	I beat you	我赢了你
+434	The game ended a draw	游戏平局
+435	Disable Raw @ EdgerOverlay	边缘叠加时关RAW
+436	Disable Raw @ Auto Mode	自动模式关RAW
+437	   ONLY in video	   仅录像
+438	Auto Flash + Exp. Comp.	自动闪光加曝光补偿
+439	'DNG' file extension	'DNG'文件扩展名
+440	DNG visible via USB	DNG经USB可见
+441	Mastermind	珠玑妙算
+442	available colors	可用颜色
+443	on the right place	位置正确
+444	color in answer	回答中有此色
+445	CORRECT :-)	正确 :-)
+446	GAME OVER	游戏结束
+447	[<-][->] select column	[<-][->]选列
+448	[UP][DOWN] select color	[UP][DOWN]选颜色
+449	[SET] next row	[SET]下一行
+450	NO DOUBLE COLOR	不能重复颜色
+451	Reset menu fonts	重置菜单字体
+452	restart camera...	重启相机...
+453	Manual Flash + Power	手动闪光加强度
+454	Override JPEG Quality	强制JPEG画质
+455	Restart Lua on error	出错时重启Lua
+456	Filter edges	边缘滤波
+457	Always show	总是显示
+458	   Pano overlap (%)	   全景重叠（%）
+459	Create badpixel.bin	创建badpixel.bin
+460	You need to be in REC-mode\nfor this operation.	此操作需在\nREC模式进行。
+461	%s disabled in build	%s在此构建中禁用
+462	Touchscreen overrides	触摸屏强制
+463	Video AE Controls	视频AE控制
+464	<Alt> Shortcut Buttons	<Alt>快捷键
+465	USB info	USB信息
+466	Show USB info	显示USB信息
+467	Save ROM crash log	保存ROM崩溃日志
+468	ERROR: SystemEventInit and System.Create failed	错误：系统事件初始化失败
+469	ROM crash log could not be saved	无法保存ROM崩溃日志
+470	ROM crash log saved to ROMLOG.LOG	ROM崩溃日志已存ROMLOG.LOG
+471	Switch Type	切换类型
+472	Control Mode	控制模式
+473	Options	选项
+474	Text Box settings	文本框设置
+475	Select textbox charmap	选择文本框字符表
+476	More ->	更多 ->
+477	Make dir	新建目录
+478	Rename	重命名
+479	Enter name of directory:	输入目录名：
+480	Enter new name of file:	输入新的文件名：
+481	Remove dir	删除目录
+482	Current custom curve	当前自定义曲线
+483	Tetris	俄罗斯方块
+484	Show partition number	显示分区号
+485	Video without time limit	录像不限时
+486	Sensor may overheat during long recordings!	长时间录像传感器可能过热！
+487	GPS Settings	GPS设置
+488	Navigation to current photo	导航到当前照片
+489	Show Compass	显示罗盘
+490	Show geo-coordinates	显示地理坐标
+491	Show altitude	显示海拔
+492	Save waypoint to each JPG	每张JPG存航点
+493	GPX-Track - Time Interval	GPX轨迹-时间间隔
+494	Start GPX-TRACK Recording	开始GPX轨迹记录
+495	Stop GPX-TRACK Recording	停止GPX轨迹记录
+496	Stop showing compass	停止显示罗盘
+497	Disable navigating to photo	关闭照片导航
+498	Waiting Time for GPS-Signal	GPS信号等待时间
+499	Compass    - Sample interval	罗盘   - 采样间隔
+500	Navigation - Sample interval	导航 - 采样间隔
+501	Time to change to play-mode	切换到回放模式时间
+502	Time to deactivate backlight	关闭背光等待时间
+503	Common     - Settings	通用   - 设置
+504	GPS wait sampling interval	GPS等待采样间隔
+505	Attenuation of compass	罗盘衰减
+506	Logging    - Settings	记录   - 设置
+507	Tagging    - Settings	标记   - 设置
+508	Navigation - Settings	导航 - 设置
+509	Shutdown at battery % level	电池电量%时关机
+510	Delayed Tagging - Short string	延时标记-短字符串
+511	0 - 2D-3D Fix	0 - 2D/3D定位
+512	Blinking LED during Delayed Tagging	延时标记时闪LED
+513	Change to play-mode	切换到回放模式
+514	Shutdown backlight	关闭背光
+515	Change to play-mode	切换到回放模式
+516	Shutdown backlight	关闭背光
+517	Time to change to play-mode	切换到回放模式时间
+518	Time to deactivate backlight	关闭背光等待时间
+519	Show GPS Status	显示GPS状态
+520	Alert on low battery	低电量提醒
+521	Set position as home location	设当前位置为家
+522	Navigate to home	导航到家
+523	Set position as current timezone	设当前位置为时区
+524	Show track record symbol	显示轨迹记录标志
+525	Disable navigating to home	关闭回家导航
+526	Check change of Timezone	检查时区变化
+527	Audio Warnings            	声音警告            
+528	Enable CHDK GPS functions	开CHDK GPS功能
+529	No GPS!	无GPS！
+530	Timezone has changed!	时区已改变！
+531	Battery below setting!	电量低于设定！
+532	Camera will shutdown in %02d seconds!	相机将在%02d秒后关机！
+533	Automatic shutdown cancelled!	自动关机已取消！
+534	Camera will wait for GPS for %01d:%02d	相机将等GPS %01d:%02d
+535	Navigation to Home Loc\n is not possible!	无法导航到\n家位置！
+536	Can't navigate to photo: %s!	无法导航到照片：%s！
+537	Distance:    = %i m	距离:    = %i m
+538	Duration:    = %i:%i:%i	时长:    = %i:%i:%i
+539	Pace:        = %s km/h	速度:    = %s km/h
+540	Direction:   = %i°	方向:   = %i°
+541	Destination: = %i°	目标:   = %i°
+542	Navigation to photo %s started	已开始导航到照片%s
+543	lat=%s - long=%s 	lat=%s - long=%s 
+544	heading = %i°	航向 = %i°
+545	Navigation to home started	已开始导航回家
+546	Fallback Min. Shutter Speed	回退最低快门速度
+547	Fallback Max ISO	回退最大ISO
+548	OverExposure Compensation	过曝补偿
+549	OverExposed Pixel Percentage	过曝像素百分比
+550	To cancel [Press half]	取消[半按]
+551	Enable script start	开脚本启动
+552	Disable Zoom Assist button	关变焦辅助键
+553	DNG version	DNG版本
+554	Menu Settings	菜单设置
+555	Show <ALT> Help Screen	显示<ALT>帮助屏
+556	  Help Screen Delay	  帮助屏延时
+557	CHDK Settings	CHDK设置
+558	%-20s %-14s	%-20s %-14s
+559	<ALT> Shortcuts	<ALT>快捷键
+560	Shutter Half Press +	半按快门 +
+561	MENU=CHDK Menu	MENU=CHDK菜单
+562	MENU=User Menu	MENU=用户菜单
+563	SET=Script Menu, SHUTTER=Run Script	SET=脚本,SHUTTER=运行脚本
+564	Focus  %5s=Inf.  %5s=HyperFocal	对焦  %5s=无穷  %5s=超焦距
+565	Manual Focus	手动对焦
+566	Hide CHDK OSD while pressed	按住时隐藏CHDK屏显
+567	  * - not available in <ALT> mode  	  * - <ALT>模式不可用  
+568	'%s'\nadded to User Menu	'%s'\n已加入用户菜单
+569	User Menu is full	用户菜单已满
+570	SD Card	SD卡
+571	Language & Fonts	语言与字体
+572	Add script to User Menu	添加脚本到用户菜单
+573	Infinity Focus	无穷远对焦
+574	Chg Focus Factor	改对焦系数
+575	ON/OFF button in <ALT> mode	<ALT>模式下的ON/OFF键
+576	Modules	模块
+577	Module Inspector	模块检查器
+578	Enable Logging	开日志记录
+579	Delete Module Log	删除模块日志
+580	Enable Half-Press Shortcut Keys	开半按快捷键
+581	<< Shortcuts disabled  >>	<< 快捷键已禁用  >>
+582	Console	控制台
+583	Show console in	控制台显示位置
+584	Hide N secs after last change	最后更改后N秒隐藏
+585	Reset console	重置控制台
+586	Display last console	显示上次控制台
+587	Console size & position reset.	控制台大小位置已重置。
+588	RAM Dump Settings	RAM转储设置
+589	Start Address	起始地址
+590	Dump Size (0 = ALL RAM)	转储大小(0=全部RAM)
+591	Dump Delay (s)	转储延时(秒)
+592	No space to run module\n'%s'	空间不足，无法运行模块\n'%s'
+593	Module\n'%s'\ndoes not support 'simple' mode	模块\n'%s'\n不支持'simple'模式
+594	Add\n%s\nto User Menu?	将\n%s\n加入用户菜单？
+595	Remove\n%s\nfrom User Menu?	把\n%s\n移出用户菜单？
+596	Add & Remove Menu items	增删菜单项
+597	Add module to User Menu	添加模块到用户菜单
+598	Remove current item from User Menu	从用户菜单移除当前项
+599	EyeFi Config	EyeFi配置
+600	EyeFi Operations	EyeFi操作
+601	Available networks	可用网络
+602	Configured networks	已配置网络
+603	Failed	失败
+604	Success	成功
+605	Wrong password?	密码错误？
+606	Network added	网络已添加
+607	Problem adding network	添加网络出错
+608	Add network	添加网络
+609	Test network?	测试网络？
+610	Password	密码
+611	Error initializing eyefi	EyeFi初始化错误
+612	Not enough memory	内存不足
+613	No Eyefi card found	未找到EyeFi卡
+614	Cannot delete network	无法删除网络
+615	Network deleted	网络已删除
+616	Are you sure?	确定吗？
+617	Eyefi wlan turned on	EyeFi无线已开
+618	Eyefi wlan turned off	EyeFi无线已关
+619	Force eyefi wlan on	强制开EyeFi无线
+620	Force eyefi wlan off	强制关EyeFi无线
+621	Cannot find network	找不到网络
+622	No network found	未发现网络
+623	Input channel	输入通道
+624	ERROR: MISSING MODULES	错误：缺少模块
+625	DNG Crop Size	DNG裁切尺寸
+626	Hotshoe override	热靴强制
+627	In use	使用中
+628	Empty	空
+629	Off	关
+630	CHDK Color Test	CHDK颜色测试
+631	Reset All Colors	重置全部颜色
+632	Are you SURE to reset\nall colors to default?	确定要将全部颜色\n重置为默认？
+633	Disable long filename support	关长文件名支持
+634	START	开始
+635	Log	日志
+636	SD Test	SD测试
+637	Text output   :	文本输出   :
+638	Enable RAW Toggle Shortcut Key	开RAW切换快捷键
+639	CPU Info	CPU信息
+640	Wrote %s	已写入%s
+641	Sudoku	数独
+642	 Check sudoku 	 检查数独 
+643	 Solve sudoku 	 求解数独 
+644	 New sudoku 	 新数独 
+645	 Enter sudoku 	 输入数独 
+646	 Info 	 信息 
+647	 Exit 	 退出 
+648	 Save and Exit 	 保存并退出 
+649	 Del save game 	 删存档 
+650	Congratulations!	恭喜！
+651	You did it!	你做到了！
+652	Everything's correct!	全部正确！
+653	Tada!	太棒了！
+654	0 mistakes!	0错误！
+655	Info	信息
+656	A number occurs twice	数字重复
+657	Solved	已解出
+658	Not complete	未完成
+659	Not solvable	无解
+660	Couldn't find a mistake	未发现错误
+661	There's something wrong here...	这里有错...
+662	Snake	贪吃蛇
+663	Points: %d	得分：%d
+664	uBASIC Scripting	uBASIC脚本
+665	Lua Scripting	Lua脚本
+666	Motion Detection	运动检测
+667	Popup Menu	弹出菜单
+668	VBR Minimum Bitrate	VBR最低码率
+669	Disable Raw @ Canon RAW	佳能RAW时关RAW
+670	Clear Canon Overlays	清除佳能叠加
+671	Enable video out in rec	拍摄时开视频输出
+672	Possible Canon ROM corruption!\nPlease report on CHDK forum.	佳能ROM可能损坏！\n请在CHDK论坛报告。
+673	Failed chunks:	失败块：
+674	Click OK to dump ROM	按OK转储ROM
+675	Checksum ROM at boot	启动时校验ROM

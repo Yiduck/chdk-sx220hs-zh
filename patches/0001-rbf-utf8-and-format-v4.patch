@@ -1,0 +1,266 @@
+# lib/font/rbf_font.c
+index 181694d..59d8ac7 100644
+--- a/lib/font/rbf_font.c
++++ b/lib/font/rbf_font.c
+@@ -10,6 +10,12 @@
+ //-------------------------------------------------------------------
+ static int RBF_HDR_MAGIC1 = 0x0DF00EE0;
+ static int RBF_HDR_MAGIC2 = 0x00000003;
++// v4: same 116-byte header, but glyphs are addressed through a sorted codepoint
++// table (hdr._unknown4 = its file offset) instead of a contiguous char range.
++// That lifts the 256-glyph ceiling so a font can carry hundreds of hanzi.
++// charFirst is 0 and charLast is glyphCount-1 in v4.
++static int RBF_HDR_MAGIC2_V4 = 0x00000004;
++#define RBF_MAX_GLYPHS      1024
+ 
+ // Header as seperate structure so it can be directly loaded from the font file easily
+ // structure layout maps to file layout - do not change !
+@@ -37,8 +43,12 @@ typedef struct _font {
+     int width;                  // font element width in pixels
+ 
+     // Width table
+-    // List of character widths. Elements of list is width of char 
+-    char wTable[256];
++    // Advance width of each glyph, indexed by GLYPH INDEX (not by char code).
++    // One byte per glyph on disk, same as v3 fonts (advance is always < 256).
++    unsigned char wTable[RBF_MAX_GLYPHS];
++
++    // v4 only: codepoint of each glyph, ascending, for binary search
++    unsigned short cpTable[RBF_MAX_GLYPHS];
+ 
+     // Character data
+     // List of chars. Element of list is a bytecode string, contains pixels representation of char
+@@ -93,7 +103,7 @@ void alloc_cTable(font *f) {
+     f->charCount = f->hdr.charLast - f->hdr.charFirst + 1;
+ 
+     // set width table to default value
+-    memset(f->wTable, f->width, 256);
++    memset(f->wTable, f->width, sizeof(f->wTable));
+     
+     // allocate cTable memory
+ 
+@@ -139,13 +149,76 @@ int code_page_char(int ch)
+     return ch;
+ }
+ 
++//-------------------------------------------------------------------
++// Map a codepoint to a glyph index, or -1 if this font has no such glyph.
++// v4 fonts carry a sorted codepoint table; v3 fonts are a contiguous range.
++static int rbf_glyph_index(font* f, int cp)
++{
++    if (!f || cp < 0) return -1;
++
++    if (f->hdr.magic2 == RBF_HDR_MAGIC2_V4)
++    {
++        int lo = 0, hi = f->charCount - 1;
++        while (lo <= hi)
++        {
++            int mid = (lo + hi) >> 1;
++            int c = (int)f->cpTable[mid];
++            if (c == cp) return mid;
++            if (c < cp) lo = mid + 1; else hi = mid - 1;
++        }
++        return -1;
++    }
++
++    if ((cp >= f->hdr.charFirst) && (cp <= f->hdr.charLast))
++        return cp - f->hdr.charFirst;
++
++    return -1;
++}
++
++//-------------------------------------------------------------------
++// Advance width of a codepoint. Unknown glyphs fall back to the cell width so
++// that missing characters don't collapse the layout.
++static int rbf_cp_width(font* f, int cp)
++{
++    int idx = rbf_glyph_index(f, cp);
++    if (idx >= 0) return (int)f->wTable[idx];
++    return f->hdr.maxWidth ? f->hdr.maxWidth : 8;
++}
++
++//-------------------------------------------------------------------
++// Decode one UTF-8 sequence from *ps and advance it. Invalid bytes are returned
++// unchanged (so pure byte strings such as English .lng text still work).
++static int utf8_decode(const char** ps)
++{
++    const unsigned char* s = (const unsigned char*)*ps;
++    int c = *s++;
++    int n, v;
++
++    if (c < 0x80) { *ps = (const char*)s; return c; }
++
++    if      ((c & 0xE0) == 0xC0) { n = 1; v = c & 0x1F; }
++    else if ((c & 0xF0) == 0xE0) { n = 2; v = c & 0x0F; }
++    else if ((c & 0xF8) == 0xF0) { n = 3; v = c & 0x07; }
++    else { *ps = (const char*)s; return c; }           // stray continuation byte
++
++    while (n-- > 0)
++    {
++        if ((*s & 0xC0) != 0x80) break;                // truncated sequence
++        v = (v << 6) | (*s++ & 0x3F);
++    }
++
++    *ps = (const char*)s;
++    return v;
++}
++
+ //-------------------------------------------------------------------
+ // Return address of 'character' data for specified font & char
+ char* rbf_font_char(font* f, int ch)
+ {
+-    if (f && (ch >= f->hdr.charFirst) && (ch <= f->hdr.charLast))
++    int idx = rbf_glyph_index(f, ch);
++    if (idx >= 0)
+     {
+-        return &f->cTable[(ch-f->hdr.charFirst)*f->hdr.charSize];
++        return &f->cTable[idx*f->hdr.charSize];
+     }
+ 
+     return 0;
+@@ -199,17 +272,32 @@ int rbf_font_load(char *file, font* f, int maxchar)
+         i = font_read(fd, (unsigned char*)&f->hdr, sizeof(font_hdr));
+ 
+         // check size read is correct and magic numbers are valid
+-        if ((i == sizeof(font_hdr)) && (f->hdr.magic1 == RBF_HDR_MAGIC1) && (f->hdr.magic2 == RBF_HDR_MAGIC2)) {
++        if ((i == sizeof(font_hdr)) && (f->hdr.magic1 == RBF_HDR_MAGIC1) &&
++            ((f->hdr.magic2 == RBF_HDR_MAGIC2) || (f->hdr.magic2 == RBF_HDR_MAGIC2_V4))) {
+ 
+             if (maxchar != 0) {
+                 f->hdr.charLast = maxchar;
+             }
+ 
++            // v4 fonts can carry hundreds of glyphs; refuse to overflow our tables
++            if ((f->hdr.charLast - f->hdr.charFirst + 1) > RBF_MAX_GLYPHS)
++            {
++                close(fd);
++                return 0;
++            }
++
+             alloc_cTable(f);
+ 
+-            // read width table (using uncached buffer)
++            // read width table (using uncached buffer). Indexed by glyph index.
+             lseek(fd, f->hdr._wmapAddr, SEEK_SET);
+-            font_read(fd, (unsigned char*)&f->wTable[f->hdr.charFirst], f->charCount);
++            font_read(fd, (unsigned char*)f->wTable, f->charCount);
++
++            // v4: read the codepoint table (_unknown4 holds its file offset)
++            if ((f->hdr.magic2 == RBF_HDR_MAGIC2_V4) && (f->hdr._unknown4 > 0))
++            {
++                lseek(fd, f->hdr._unknown4, SEEK_SET);
++                font_read(fd, (unsigned char*)f->cpTable, f->charCount*2);
++            }
+ 
+             // read cTable data (using uncached buffer)
+             lseek(fd, f->hdr._cmapAddr, SEEK_SET);
+@@ -280,29 +368,35 @@ int rbf_symbol_height() {
+ 
+ //-------------------------------------------------------------------
+ int rbf_char_width(int ch) {
+-    return rbf_font->wTable[code_page_char(ch)];
++    return rbf_cp_width(rbf_font, code_page_char(ch));
+ }
+ 
+ //-------------------------------------------------------------------
+ int rbf_symbol_width(int ch) {
+-    return rbf_symbol_font->wTable[ch];
++    return rbf_cp_width(rbf_symbol_font, ch);
+ }
+ 
+ //-------------------------------------------------------------------
+ int rbf_str_width(const char *str) {
+     int l=0;
+ 
+-    // Calculate how long the string is in pixels
++    // Calculate how long the string is in pixels (UTF-8 aware)
+     while (*str)
+-        l+=rbf_char_width(*str++);
++        l += rbf_cp_width(rbf_font, utf8_decode(&str));
+ 
+     return l;
+ }
+ 
+ int rbf_str_clipped_width(const char *str, int l, int maxlen) {
+     // Calculate how long the string is in pixels (possibly clipped to 'maxlen')
+-    while (*str && l+rbf_char_width(*str)<=maxlen)
+-        l+=rbf_char_width(*str++);
++    while (*str)
++    {
++        const char *next = str;
++        int w = rbf_cp_width(rbf_font, utf8_decode(&next));
++        if (l + w > maxlen) break;
++        l += w;
++        str = next;
++    }
+ 
+     return l;
+ }
+@@ -321,18 +415,23 @@ void font_draw_char(int x, int y, char *cdata, int width, int height, int pixel_
+ //-------------------------------------------------------------------
+ int rbf_draw_char(int x, int y, int ch, twoColors cl) {
+     // Convert char for code page
+-    ch = code_page_char(ch);
+-
+-    // Get char data pointer
+-    char* cdata = rbf_font_char(rbf_font, ch);
++    int cp = code_page_char(ch);
++    int idx = rbf_glyph_index(rbf_font, cp);
++    int w = rbf_cp_width(rbf_font, cp);
+ 
+     // Draw font character (either loaded font, or from default font)
+-    if (rbf_font->usingFont8x16 || !cdata)
+-        draw_char(x,y,ch,cl);
++    if (rbf_font->usingFont8x16 || idx < 0)
++    {
++        // the built-in 8x16 font only knows single-byte characters
++        draw_char(x, y, (cp <= 0xFF) ? cp : '?', cl);
++    }
+     else
+-        font_draw_char(x, y, cdata, rbf_font->width, rbf_font->hdr.height, rbf_font->wTable[ch], cl);
++    {
++        font_draw_char(x, y, &rbf_font->cTable[idx*rbf_font->hdr.charSize],
++                       rbf_font->width, rbf_font->hdr.height, w, cl);
++    }
+ 
+-    return rbf_font->wTable[ch];
++    return w;
+ }
+ 
+ //-------------------------------------------------------------------
+@@ -376,8 +475,10 @@ int rbf_draw_symbol(int x, int y, int ch, twoColors cl) {
+ int rbf_draw_string_c(int x, int y, const char *str, twoColors c1, int c, twoColors c2) {
+      int l=0, i=0;
+ 
++     // 'c' counts codepoints, not bytes
+      while (*str) {
+-          l+=rbf_draw_char(x+l, y, *str++, (i==c)?c2:c1);
++          int cp = utf8_decode(&str);
++          l+=rbf_draw_char(x+l, y, cp, (i==c)?c2:c1);
+           ++i;
+      }
+      return l;
+@@ -410,13 +511,19 @@ int rbf_draw_clipped_string(int x, int y, const char *str, twoColors cl, int l,
+     int i = 0;
+     twoColors inv_cl = MAKE_COLOR(FG_COLOR(cl), BG_COLOR(cl));
+ 
+-    // Draw chars from string up to max pixel length
+-    while (*str && l+rbf_char_width(*str)<=maxlen)
++    // Draw chars from string up to max pixel length (UTF-8 aware)
++    while (*str)
+     {
++        const char *next = str;
++        int cp = utf8_decode(&next);
++        int w = rbf_cp_width(rbf_font, cp);
++        if (l + w > maxlen) break;
++
+         if (cursor_on && (cursor_start <= i) && (i <= cursor_end))
+-            l+=rbf_draw_char(x+l, y, *str++, inv_cl);
++            l+=rbf_draw_char(x+l, y, cp, inv_cl);
+         else
+-            l+=rbf_draw_char(x+l, y, *str++, cl);
++            l+=rbf_draw_char(x+l, y, cp, cl);
++        str = next;
+         i++;
+     }
+ 

@@ -1,0 +1,18 @@
+# ---- 私密 / 本机数据，绝不提交 ----
+keys.local.txt
+_card-backup/
+_notes/
+
+# ---- 可再生成（发布包内容，改放 GitHub Releases）----
+dist/
+release/
+data/out/
+**/tmp-*.txt
+**/*.bak
+**/*.orig
+preview_*.png
+
+# ---- 系统垃圾 ----
+Thumbs.db
+desktop.ini
+.DS_Store

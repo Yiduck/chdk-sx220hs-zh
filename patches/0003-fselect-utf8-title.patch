@@ -1,0 +1,59 @@
+# modules/gui_fselect.c
+index 0094647..48789ef 100644
+--- a/modules/gui_fselect.c
++++ b/modules/gui_fselect.c
+@@ -103,6 +103,8 @@ static char marked_operation;   // info for paste: MARKED_OP_NONE, MARKED_OP_CUT
+ #define MAIN_H  (FONT_HEIGHT + TAB_DIVIDER + BODY_FONT_LINES + TAB_DIVIDER + FONT_HEIGHT)   // Constant
+ 
+ static coord main_x, main_y, main_w; //main browser window coord (without BORDERs)
++static int   main_h;                 // window height: title bar uses the RBF font height
++static int   title_h;                // title bar height placeholder
+ static coord body_y; //main body window coord
+ static coord foot_y; //footer window coord
+ 
+@@ -702,9 +704,14 @@ void gui_fselect_init(int title, const char* prev_dir, const char* default_dir,
+ 
+     main_w = SPACING + NAME_FONT_SIZE + FONT_WIDTH + SIZE_FONT_SIZE + FONT_WIDTH + TIME_FONT_SIZE + SPACING + SCROLLBAR;
+     main_x = (camera_screen.width  - main_w) >> 1;
+-    main_y = (camera_screen.height - MAIN_H) >> 1;
+ 
+-    body_y = main_y + FONT_HEIGHT + TAB_DIVIDER;
++    // 标题可能是中文（UTF-8），要用 RBF 字体画，标题栏也按它的高度算
++    title_h = rbf_font_height();
++    main_h  = title_h + TAB_DIVIDER + BODY_FONT_LINES + TAB_DIVIDER + FONT_HEIGHT;
++    main_y  = (camera_screen.height - main_h) >> 1;
++    if (main_y < 0) main_y = 0;
++
++    body_y = main_y + title_h + TAB_DIVIDER;
+     foot_y = body_y + BODY_FONT_LINES + TAB_DIVIDER;
+ 
+     fselect_title = lang_str(title);
+@@ -761,9 +768,17 @@ void gui_fselect_draw(int enforce_redraw)
+         if (gui_fselect_redraw == 2)
+         {
+             // Title
+-            draw_string_justified(main_x, main_y, fselect_title, MAKE_COLOR(COLOR_BLACK, COLOR_WHITE), 0, main_w, TEXT_CENTER|TEXT_FILL);
++            {
++                int tw = rbf_str_width(fselect_title);
++                int tx = main_x + ((main_w - tw) >> 1);
++                if (tx < main_x) tx = main_x;
++                draw_rectangle(main_x, main_y, main_x+main_w-1, main_y+title_h-1,
++                               MAKE_COLOR(COLOR_BLACK, COLOR_BLACK), RECT_BORDER0|DRAW_FILLED);
++                rbf_draw_string_len(tx, main_y, main_x+main_w-tx, fselect_title,
++                                    MAKE_COLOR(COLOR_BLACK, COLOR_WHITE));
++            }
+ 
+-            draw_rectangle(main_x-BORDER, main_y-BORDER, main_x+main_w+BORDER-1, main_y+MAIN_H+BORDER-1, MAKE_COLOR(COLOR_WHITE, COLOR_WHITE), RECT_BORDER2); //border frame
++            draw_rectangle(main_x-BORDER, main_y-BORDER, main_x+main_w+BORDER-1, main_y+main_h+BORDER-1, MAKE_COLOR(COLOR_WHITE, COLOR_WHITE), RECT_BORDER2); //border frame
+             draw_line(main_x, body_y-1, main_x+main_w-1, body_y-1, COLOR_WHITE); //border head-body
+             draw_line(main_x, foot_y-1, main_x+main_w-1, foot_y-1, COLOR_WHITE); //border body-foot
+         }
+@@ -883,7 +898,7 @@ void gui_fselect_draw(int enforce_redraw)
+             j = (i * BODY_LINES) / items.count;
+             if (j < 20) j = 20;
+             i = ((i - j) * selected->n) / (items.count-1);
+-            draw_rectangle(off_sbar_x, body_y+i, off_sbar_x+SCROLLBAR-2, body_y+i+j, MAKE_COLOR(COLOR_WHITE, COLOR_WHITE), RECT_BORDER0|DRAW_FILLED);
++            draw_rectangle(off_sbar_x, body_y+i, off_sbar_x+SCROLLBAR-2, body_y+i+j, MAKE_COLOR(COLOR_BLACK, COLOR_BLACK), RECT_BORDER0|DRAW_FILLED);
+         }
+ 
+         //footer
